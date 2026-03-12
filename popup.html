@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>No AI Overview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e8eaf0;
+      padding: 20px;
+      user-select: none;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #4a6fa5, #7b9dd4);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #fff;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: #7a7f8e;
+      margin-top: 1px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #555a6e;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #1a1d27;
+      border: 1.5px solid #2a2d3a;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option:hover {
+      border-color: #4a6fa5;
+      background: #1e2234;
+    }
+
+    .option.active {
+      border-color: #4a6fa5;
+      background: #1a2640;
+    }
+
+    .option-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      width: 24px;
+      text-align: center;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #dde0ea;
+    }
+
+    .option-desc {
+      font-size: 11px;
+      color: #6b7082;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .option.active .option-title { color: #7fbfff; }
+    .option.active .option-desc { color: #5a7fb0; }
+
+    .check {
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.15s;
+      color: #4a9eff;
+    }
+    .option.active .check { opacity: 1; }
+
+    .footer {
+      font-size: 10px;
+      color: #3d4155;
+      text-align: center;
+      line-height: 1.6;
+      border-top: 1px solid #1e2130;
+      padding-top: 14px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4caf88;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .status-dot.off {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🧠</div>
+    <div>
+      <div class="title">No AI Overview</div>
+      <div class="subtitle">Protect your critical thinking</div>
+    </div>
+  </div>
+
+  <div class="section-label">Mode</div>
+
+  <div class="options">
+    <div class="option" data-mode="block">
+      <div class="option-icon">🚫</div>
+      <div class="option-text">
+        <div class="option-title">Block completely</div>
+        <div class="option-desc">AI Overview is fully removed from results</div>
+      </div>
+      <span class="check">✓</span>
+    </div>
+
+    <div class="option" data-mode="minimize">
+      <div class="option-icon">👁</div>
+      <div class="option-text">
+        <div class="option-title">Minimize</div>
+        <div class="option-desc">Hidden by default, show on demand</div>
+      </div>
+      <span class="check">✓</span>
+    </div>
+
+    <div class="option" data-mode="off">
+      <div class="option-icon">💤</div>
+      <div class="option-text">
+        <div class="option-title">Disabled</div>
+        <div class="option-desc">Extension paused, AI Overview shows normally</div>
+      </div>
+      <span class="check">✓</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">Active on Google Search</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

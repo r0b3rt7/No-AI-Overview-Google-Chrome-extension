@@ -1,0 +1,52 @@
+/* No AI Overview — injected styles */
+
+/* BLOCK mode */
+[data-aio-hidden="true"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* MINIMIZE / COLLAPSE mode */
+[data-aio-collapsed="true"] {
+  display: none !important;
+}
+
+/* Banner shown in minimize mode */
+.aio-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin: 8px 0 12px;
+  background: #f0f4f8;
+  border-left: 3px solid #4a6fa5;
+  border-radius: 6px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color: #444;
+}
+
+.aio-banner-text {
+  flex: 1;
+  font-weight: 500;
+}
+
+.aio-banner-btn {
+  padding: 5px 14px;
+  border: 1px solid #4a6fa5;
+  background: white;
+  color: #4a6fa5;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.aio-banner-btn:hover {
+  background: #4a6fa5;
+  color: white;
+}

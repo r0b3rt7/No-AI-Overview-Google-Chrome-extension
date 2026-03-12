@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "No AI Overview",
+  "version": "1.0.0",
+  "description": "Block or minimize Google's AI Overview to protect your critical thinking",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["*://www.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.google.com/search*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none';"
+  }
+}
